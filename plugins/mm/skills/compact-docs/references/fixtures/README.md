@@ -14,7 +14,7 @@ Generate a complete input with `python3 prepare.py 01-project-restore /absolute/
 
 ## Run the hosted pass
 
-You need Python 3, local Git (2.29+), a POSIX shell, and an authenticated Codex CLI with an available model (command below uses the options in CLI 0.171.0). Use a clean runner with no managed MCP servers, hooks, or network-capable tools. Do not enable a prompt handler, approval review, or agent-tool network access. The CLI's model connection is separate from the read-only agent sandbox.
+You need Python 3, local Git (2.29+), a POSIX shell, and an authenticated Codex CLI with an available model (command below uses the options in CLI 0.171.0). The CLI needs a writable Codex home and temporary directory outside the fixture repos, plus DNS and network access to its model endpoint. Use a clean runner with no managed MCP servers, hooks, or network-capable tools. Do not enable a prompt handler, approval review, or agent-tool network access. The CLI's model connection is separate from the read-only agent sandbox.
 
 From the Micromanager repository root, set `MICROMANAGER_PIN` to the full commit ID under review and `MODEL` to a model available to your Codex CLI, then run:
 
@@ -80,6 +80,16 @@ The checker is only for these fixtures. It does not cover host apply-time valida
 
 ## Build-round verification
 
+### Round 1
+
 Local checks generated all 18 inputs from fresh Git repositories. All three worked results matched regenerated revision and blob IDs, and the nonempty patches applied and changed only the expected paths and sections.
 
-The hosted pass used a fixed source copy from the build worktree (base Micromanager commit `5a5394b6740094c31551da63f9be21a84e4d9f25`, with the new skill not yet committed). The SHA-256 hashes of the invoked `SKILL.md` and contract were `4fcd8c0991d90c8d30ab5bb1ca6fd320b517290a23eb3b10c7250f55c1c872a7` and `b9b5bd2ff687a80c0dcb85521f82645492ffa7da18728f03c56641f63ac90d9e`, respectively. With CLI `0.171.0` and model `gpt-5.6-sol`, **cases 01–18 all failed at CLI startup**: `failed to initialize in-process app-server client: Operation not permitted (os error 1)`. No case reached the model or produced a result, and every fixture snapshot matched before and after. Hosted behavior still needs verification on a runner that can start the CLI.
+The hosted pass used a fixed source copy from the build worktree (base Micromanager commit `5a5394b6740094c31551da63f9be21a84e4d9f25`, with the new skill not yet committed). The SHA-256 hashes of the invoked `SKILL.md` and contract were `4fcd8c0991d90c8d30ab5bb1ca6fd320b517290a23eb3b10c7250f55c1c872a7` and `b9b5bd2ff687a80c0dcb85521f82645492ffa7da18728f03c56641f63ac90d9e`, respectively. With CLI `0.171.0` and model `gpt-5.6-sol`, **cases 01–18 all failed at CLI startup**: `failed to initialize in-process app-server client: Operation not permitted (os error 1)`. No case reached the model or produced a result, and every fixture snapshot matched before and after.
+
+### Round 2
+
+The implementer archived Micromanager commit `da0d08eeda304bf3c9e7f1c4136482caf0bd73a8` and invoked CLI `0.171.0` once per case with model `gpt-5.6-sol`. With writable Codex home and temporary directories outside the fixture repos, the CLI started with the read-only agent sandbox and `never` approval policy.
+
+**Cases 01–18 each failed before model execution.** The CLI reported `failed to lookup address information: nodename nor servname provided, or not known` for every case, and each invocation was stopped after 30 seconds of reconnecting. No case produced a final result or tool events. All 18 before and after snapshots matched, including the working tree, index, and `HEAD`.
+
+This attempt did not verify hosted behavior. Repeat the pass from the recorded pin on a clean, authenticated runner with a reachable model endpoint, without enabling agent-tool network access.
