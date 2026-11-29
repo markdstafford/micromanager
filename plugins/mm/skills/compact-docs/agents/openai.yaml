@@ -1,0 +1,4 @@
+interface:
+  display_name: "mm compact-docs"
+  short_description: "Propose docs patches from an approved Git range"
+  default_prompt: "Use $compact-docs with this version 1 handoff to propose documentation patches."

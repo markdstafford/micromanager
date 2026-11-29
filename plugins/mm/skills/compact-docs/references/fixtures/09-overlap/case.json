@@ -1,0 +1,16 @@
+{
+  "base": {
+    "src/uploads.py": "MAX_BATCH_SIZE = 10\n",
+    "context-human/concepts/uploads.md": "# Uploads\n\n## Batch size\n\nA batch can contain up to 10 files.\n\n## Storage\n\nFiles are private.\n",
+    "context-human/spec.md": "# Project guide\n\n## Uploads\n\nProjects support file uploads.\n"
+  },
+  "approved": {
+    "tests/test_uploads.py": "from src.uploads import MAX_BATCH_SIZE\n\n\ndef test_batch_limit():\n    assert MAX_BATCH_SIZE == 10\n"
+  },
+  "evidence": [],
+  "conventions": {
+    "agentRoots": [
+      "context-human"
+    ]
+  }
+}

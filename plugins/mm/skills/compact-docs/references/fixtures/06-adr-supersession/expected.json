@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "humanPaths": [
+    "context-human/adrs/adr-001-local-cache.md",
+    "context-human/spec.md"
+  ],
+  "agentPaths": [],
+  "content": {
+    "context-human/adrs/adr-001-local-cache.md": {
+      "changedSections": [
+        "Status"
+      ],
+      "facts": [
+        "ADR-001 is superseded by the accepted ADR-002."
+      ],
+      "linkDestinations": [
+        "adr-002-shared-cache.md"
+      ],
+      "unchangedSections": [
+        "Decision",
+        "Consequences"
+      ]
+    },
+    "context-human/spec.md": {
+      "changedSections": [
+        "Cache"
+      ],
+      "facts": [
+        "The current cache decision is ADR-002, not ADR-001."
+      ],
+      "linkDestinations": [
+        "adrs/adr-002-shared-cache.md"
+      ],
+      "unchangedSections": [
+        "Uploads"
+      ]
+    }
+  }
+}

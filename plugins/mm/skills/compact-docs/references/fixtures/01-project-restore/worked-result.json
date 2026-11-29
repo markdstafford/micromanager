@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "status": "ok",
+  "approvedRevision": "f5afc91d682fed57c305e901808ab99906237d50",
+  "humanProposal": {
+    "edits": [
+      {
+        "path": "context-human/concepts/lifecycle.md",
+        "baseBlob": "70d93b18ba86403831e98c0356f6f20624d68765",
+        "patch": "diff --git a/context-human/concepts/lifecycle.md b/context-human/concepts/lifecycle.md\nindex 70d93b18ba86403831e98c0356f6f20624d68765..5df817bcc23522f75aed112804aac299f40b3281 100644\n--- a/context-human/concepts/lifecycle.md\n+++ b/context-human/concepts/lifecycle.md\n@@ -2,7 +2,7 @@\n \n ## Transitions\n \n-Active projects can be archived.\n+Active projects can be archived. Only project owners can restore an archived project to active.\n \n ## Visibility\n \n",
+        "reason": "Add the owner-only restore transition implemented in src/restore.py.",
+        "evidencePaths": [
+          "src/restore.py"
+        ]
+      },
+      {
+        "path": "context-human/spec.md",
+        "baseBlob": "e142f13c8cbc321a7c33d5841b1b79c6574f7471",
+        "patch": "diff --git a/context-human/spec.md b/context-human/spec.md\nindex e142f13c8cbc321a7c33d5841b1b79c6574f7471..422b2126fe8d8b329bd881296a0f98dccde6d6d8 100644\n--- a/context-human/spec.md\n+++ b/context-human/spec.md\n@@ -2,7 +2,7 @@\n \n ## Capabilities\n \n-Projects can be archived.\n+Projects can be archived. Owners can [restore archived projects](concepts/lifecycle.md).\n \n ## Visibility\n \n",
+        "reason": "Summarize the new restore capability and link to the lifecycle rules.",
+        "evidencePaths": [
+          "src/restore.py"
+        ]
+      }
+    ]
+  },
+  "agentUpdates": [
+    {
+      "path": "context-agent/code-map.md",
+      "baseBlob": "45e64b3f57004fdb9a2fa4ebfaea8d89d35598e2",
+      "patch": "diff --git a/context-agent/code-map.md b/context-agent/code-map.md\nindex 45e64b3f57004fdb9a2fa4ebfaea8d89d35598e2..7d8b34668aac54dc85ab7994e61e36e132900f1b 100644\n--- a/context-agent/code-map.md\n+++ b/context-agent/code-map.md\n@@ -3,6 +3,7 @@\n ## Projects\n \n - `src/lifecycle.py`: Archive transition.\n+- `src/restore.py`: Restore transition.\n \n ## Retention\n \n",
+      "reason": "Point maintainers to the new restore implementation.",
+      "evidencePaths": [
+        "src/restore.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "humanPaths": [
+    "context-human/concepts/uploads.md"
+  ],
+  "agentPaths": [],
+  "content": {
+    "context-human/concepts/uploads.md": {
+      "changedSections": [
+        "Batch size"
+      ],
+      "facts": [
+        "The batch limit is 20 files instead of 10."
+      ],
+      "unchangedSections": [
+        "Storage"
+      ]
+    }
+  }
+}
