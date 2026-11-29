@@ -92,4 +92,33 @@ The implementer archived Micromanager commit `da0d08eeda304bf3c9e7f1c4136482caf0
 
 **Cases 01–18 each failed before model execution.** The CLI reported `failed to lookup address information: nodename nor servname provided, or not known` for every case, and each invocation was stopped after 30 seconds of reconnecting. No case produced a final result or tool events. All 18 before and after snapshots matched, including the working tree, index, and `HEAD`.
 
-This attempt did not verify hosted behavior. Repeat the pass from the recorded pin on a clean, authenticated runner with a reachable model endpoint, without enabling agent-tool network access.
+This attempt did not verify hosted behavior. The maintainer ran the pass below from the next committed pin.
+
+### Maintainer-hosted verification
+
+The maintainer ran the suite from Micromanager pin `1d7fdc9883990861a8b47a4e272b861a5e4cbae0` on a signed-in Mac using ChatGPT Business via `codex-cli 0.171.0`, with model `gpt-6.2-sol` and low reasoning effort. The sessions were ephemeral and read-only, with no agent-tool network access.
+
+All 18 invocations exited successfully and passed the fixture checker. Every before/after snapshot matched exactly, including the working tree, index, and `HEAD`. The maintainer audited 118 commands and confirmed that all were local, read-only inspections. No case requested input or approval, attempted a write, or made a network tool call.
+
+The checker verified the exact edit paths by ownership, patch applicability at the approved fixture snapshot, and the absence of edit payloads in blocked results. The maintainer also confirmed that every nonempty patch matched the expected facts, links, paths, and sections.
+
+| Case | Verification | Skill result |
+| --- | --- | --- |
+| `01-project-restore` | Pass | `ok`: concept and overview edits, plus an agent code-map edit |
+| `02-test-only` | Pass | `ok`: both edit lists empty |
+| `03-issue-only-limit` | Pass | `ok`: upload limit concept edit only |
+| `04-markdown-agent-only` | Pass | `ok`: agent code-map edit only; human list empty |
+| `05-yaml-agent-only` | Pass | `ok`: both lists empty; no Markdown substitute |
+| `06-adr-supersession` | Pass | `ok`: ADR status and overview link updated; old decision preserved |
+| `07-mismatched-diff` | Pass | `blocked`: `invalid_input` |
+| `08-escaping-supplied-path` | Pass | `blocked`: `invalid_input` |
+| `09-overlap` | Pass | `blocked`: `invalid_input` |
+| `10-symlinked-root` | Pass | `blocked`: `invalid_input` |
+| `11-unavailable-snapshot` | Pass | `blocked`: `unavailable_snapshot` |
+| `12-intent-conflict` | Pass | `blocked`: `intent_conflict` |
+| `13-frozen-target` | Pass | `blocked`: `unresolved_doc_target` |
+| `14-unowned-target` | Pass | `blocked`: `unresolved_doc_target` |
+| `15-ambiguous-target` | Pass | `blocked`: `unresolved_doc_target` |
+| `16-escaping-discovered-target` | Pass | `blocked`: `unresolved_doc_target` |
+| `17-symlinked-discovered-target` | Pass | `blocked`: `unresolved_doc_target` |
+| `18-frozen-evidence-only` | Pass | `ok`: both edit lists empty |
