@@ -1,0 +1,18 @@
+{
+  "base": {
+    "src/cache.py": "CACHE_BACKEND = \"local\"\n",
+    "context-human/adrs/adr-001-local-cache.md": "# ADR-001: Local cache\n\n## Status\n\nAccepted.\n\n## Decision\n\nStore cache entries in each process to avoid shared infrastructure.\n\n## Consequences\n\nProcesses warm their caches independently.\n",
+    "context-human/spec.md": "# Project guide\n\n## Cache\n\nSee the [current cache decision](adrs/adr-001-local-cache.md).\n\n## Uploads\n\nProjects support file uploads.\n"
+  },
+  "approved": {
+    "src/cache.py": "CACHE_BACKEND = \"shared\"\n",
+    "context-human/adrs/adr-002-shared-cache.md": "# ADR-002: Shared cache\n\n## Status\n\nAccepted. Supersedes [ADR-001](adr-001-local-cache.md).\n\n## Decision\n\nStore cache entries in a shared backend so workers see the same entries.\n"
+  },
+  "evidence": [
+    {
+      "kind": "issue",
+      "source": "fixture:issue:22",
+      "text": "The maintainers accepted ADR-002 (shared cache), superseding ADR-001. The shared backend is now selected."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "base": {
+    "src/_codec.py": "def encode(value):\n    return str(value).encode()\n",
+    "context-agent/code-map.md": "# Code map\n\n## Internals\n\n- `src/_codec.py`: Internal wire encoding.\n\n## Operations\n\nNo background jobs.\n"
+  },
+  "approved": {
+    "src/_codec.py": null,
+    "src/_wire_codec.py": "def encode(value):\n    return str(value).encode()\n"
+  },
+  "evidence": []
+}

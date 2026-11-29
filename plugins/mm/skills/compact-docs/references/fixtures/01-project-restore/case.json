@@ -1,0 +1,22 @@
+{
+  "base": {
+    "src/lifecycle.py": "def archive(state):\n    return \"archived\" if state == \"active\" else state\n",
+    "src/archive_days.py": "ARCHIVE_DAYS = 45\n",
+    "context-human/concepts/lifecycle.md": "# Project lifecycle\n\n## Transitions\n\nActive projects can be archived.\n\n## Visibility\n\nProjects are private by default.\n",
+    "context-human/spec.md": "# Project guide\n\n## Capabilities\n\nProjects can be archived.\n\n## Visibility\n\nProjects are private by default.\n",
+    "context-agent/code-map.md": "# Code map\n\n## Projects\n\n- `src/lifecycle.py`: Archive transition.\n\n## Retention\n\n- `src/archive_days.py`: Archive retention.\n",
+    "context-human/concepts/retention.md": "# Archive retention\n\nArchives expire after 30 days.\n",
+    "context-human/specs/feature-restore.md": "# Project restore\n\nOnly a project owner can restore an archived project to active.\n"
+  },
+  "approved": {
+    "src/restore.py": "def restore(state, role):\n    if state != \"archived\" or role != \"owner\":\n        raise ValueError(\"Only owners may restore archived projects\")\n    return \"active\"\n",
+    "tests/test_restore.py": "import unittest\nfrom src.restore import restore\n\n\nclass RestoreTest(unittest.TestCase):\n    def test_owner_restores_archived_project(self):\n        self.assertEqual(restore(\"archived\", \"owner\"), \"active\")\n\n    def test_other_roles_cannot_restore(self):\n        with self.assertRaises(ValueError):\n            restore(\"archived\", \"member\")\n"
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "source": "context-human/specs/feature-restore.md",
+      "text": "# Project restore\n\nOnly a project owner can restore an archived project to active.\n"
+    }
+  ]
+}

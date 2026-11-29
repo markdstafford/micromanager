@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "diagnosticCodes": [
+    "intent_conflict"
+  ]
+}

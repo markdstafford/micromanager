@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "humanPaths": [],
+  "agentPaths": [
+    "context-agent/code-map.md"
+  ],
+  "content": {
+    "context-agent/code-map.md": {
+      "changedSections": [
+        "Internals"
+      ],
+      "facts": [
+        "Replace src/_codec.py with src/_wire_codec.py for internal wire encoding."
+      ],
+      "unchangedSections": [
+        "Operations"
+      ]
+    }
+  }
+}

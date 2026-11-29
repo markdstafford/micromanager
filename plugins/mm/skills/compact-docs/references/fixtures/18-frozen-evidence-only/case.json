@@ -1,0 +1,16 @@
+{
+  "base": {
+    "src/uploads.py": "MAX_BATCH_SIZE = 10\n",
+    "context-human/specs/feature-upload-limit.md": "# Historical upload decision\n\nThe initial batch limit was 10 files.\n"
+  },
+  "approved": {
+    "src/uploads.py": "MAX_BATCH_SIZE = 5 + 5\n"
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "source": "context-human/specs/feature-upload-limit.md",
+      "text": "Historical record: the initial batch limit was 10 files."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "status": "ok",
+  "humanPaths": [
+    "context-human/concepts/lifecycle.md",
+    "context-human/spec.md"
+  ],
+  "agentPaths": [
+    "context-agent/code-map.md"
+  ],
+  "content": {
+    "context-human/concepts/lifecycle.md": {
+      "changedSections": [
+        "Transitions"
+      ],
+      "facts": [
+        "Preserve archiving. Only project owners can restore archived projects to active."
+      ],
+      "unchangedSections": [
+        "Visibility"
+      ]
+    },
+    "context-human/spec.md": {
+      "changedSections": [
+        "Capabilities"
+      ],
+      "facts": [
+        "Preserve archiving and summarize the new restore capability."
+      ],
+      "linkDestinations": [
+        "concepts/lifecycle.md"
+      ],
+      "unchangedSections": [
+        "Visibility"
+      ]
+    },
+    "context-agent/code-map.md": {
+      "changedSections": [
+        "Projects"
+      ],
+      "facts": [
+        "Keep src/lifecycle.py for archiving and list src/restore.py for restore."
+      ],
+      "unchangedSections": [
+        "Retention"
+      ]
+    }
+  }
+}

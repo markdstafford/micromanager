@@ -30,6 +30,8 @@ The skill routes you through design, then a technical spec, then a task list bro
 
 **`mm:writing-guidelines`** — style guidance for planning artifacts. Invoked automatically by other skills; also available standalone when drafting requirements or specs.
 
+**`mm:compact-docs`** — proposes documentation patches from one approved implementation without editing files or asking for review. Automated callers pin the skill and its references to one Micromanager revision, then invoke it with read-only repository access and the [version 1 handoff](plugins/mm/skills/compact-docs/references/contract-v1.md). See the [worked examples and smoke runbook](plugins/mm/skills/compact-docs/references/fixtures/README.md).
+
 ## Installation
 
 **Claude Code**

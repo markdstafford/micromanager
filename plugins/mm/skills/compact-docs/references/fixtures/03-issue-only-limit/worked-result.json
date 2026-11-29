@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "status": "ok",
+  "approvedRevision": "fd0ed20b55c2a15a1a77a4c2b5f8b61ece9b2701",
+  "humanProposal": {
+    "edits": [
+      {
+        "path": "context-human/concepts/uploads.md",
+        "baseBlob": "438d9d90748542aa161397619712fed695b82ef9",
+        "patch": "diff --git a/context-human/concepts/uploads.md b/context-human/concepts/uploads.md\nindex 438d9d90748542aa161397619712fed695b82ef9..74934a6294148a456d92ae1da34c45212047dcce 100644\n--- a/context-human/concepts/uploads.md\n+++ b/context-human/concepts/uploads.md\n@@ -2,7 +2,7 @@\n \n ## Batch size\n \n-A batch can contain up to 10 files.\n+A batch can contain up to 20 files.\n \n ## Storage\n \n",
+        "reason": "Match the upload batch limit implemented in src/uploads.py.",
+        "evidencePaths": [
+          "src/uploads.py"
+        ]
+      }
+    ]
+  },
+  "agentUpdates": []
+}

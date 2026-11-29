@@ -1,0 +1,22 @@
+{
+  "base": {
+    "src/uploads.py": "MAX_BATCH_SIZE = 10\n",
+    "context-human/specs/feature-upload-limit.md": "# Uploads\n\n## Batch size\n\nA batch can contain up to 10 files.\n\n## Storage\n\nFiles are private.\n",
+    "context-human/spec.md": "# Project guide\n\n## Uploads\n\nProjects support file uploads. See the [upload batch policy](specs/feature-upload-limit.md).\n"
+  },
+  "approved": {
+    "src/uploads.py": "MAX_BATCH_SIZE = 20\n"
+  },
+  "evidence": [
+    {
+      "kind": "issue",
+      "source": "fixture:issue:20",
+      "text": "Approved correction: support up to 20 files in one upload batch instead of 10."
+    }
+  ],
+  "conventions": {
+    "rules": [
+      "The existing numeric upload-limit reference linked from the overview is the sole home of that limit. Do not create a replacement or put the number in the overview."
+    ]
+  }
+}
